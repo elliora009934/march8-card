@@ -1,0 +1,300 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #fbe9f0 0%, #ffd9e8 100%);
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 50px 20px 50px 20px;
+    box-shadow: 0 25px 40px rgba(255, 107, 157, 0.3),
+                0 0 0 2px #fff8 inset,
+                0 0 0 4px #ffb6c1 inset;
+    padding: 35px 25px 45px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Декоративные цветы на фоне */
+.flower {
+    position: absolute;
+    background: rgba(255, 192, 203, 0.3);
+    border-radius: 70% 30% 60% 40% / 40% 60% 30% 70%;
+    z-index: 0;
+}
+
+.flower1 {
+    width: 150px;
+    height: 150px;
+    top: -50px;
+    left: -50px;
+    background: radial-gradient(circle, #ffb3c6 0%, #ffc0cb80 70%);
+    transform: rotate(15deg);
+}
+
+.flower2 {
+    width: 200px;
+    height: 200px;
+    bottom: -70px;
+    right: -70px;
+    background: radial-gradient(circle, #ffc2d9 0%, #ffb6c180 70%);
+    transform: rotate(45deg);
+}
+
+.flower3 {
+    width: 100px;
+    height: 100px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(30deg);
+    background: radial-gradient(circle, #ffe4ed 0%, transparent 70%);
+    filter: blur(20px);
+}
+
+/* Заголовок */
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 10vw, 4rem);
+    font-weight: 700;
+    color: #d44e6c;
+    text-shadow: 3px 3px 0 #fff, 5px 5px 0 rgba(255, 182, 193, 0.5);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from { text-shadow: 3px 3px 0 #fff, 5px 5px 0 rgba(255, 182, 193, 0.5); }
+    to { text-shadow: 5px 5px 0 #fff, 8px 8px 0 rgba(255, 140, 170, 0.6); }
+}
+
+/* Текст сообщения */
+.message {
+    position: relative;
+    z-index: 2;
+    margin: 20px 0 30px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 30px 10px 30px 10px;
+    padding: 25px 20px;
+    backdrop-filter: blur(5px);
+    border: 1px dashed #ff99bb;
+}
+
+.message p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #4a2f3a;
+}
+
+#greetingText {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #b3446c;
+    margin-bottom: 15px;
+}
+
+.main-message {
+    font-weight: 400;
+    font-style: italic;
+}
+
+/* Кнопки и интерактив */
+.interactive-area {
+    margin: 30px 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+}
+
+.surprise-btn {
+    background: linear-gradient(135deg, #ff8aad, #ff6b8b);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #b33b5c, 0 12px 20px rgba(255, 107, 139, 0.4);
+    transition: all 0.1s ease;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 2px solid white;
+}
+
+.surprise-btn:active {
+    transform: translateY(8px);
+    box-shadow: 0 0 0 #b33b5c, 0 12px 20px rgba(255, 107, 139, 0.4);
+}
+
+.surprise-btn:hover {
+    background: linear-gradient(135deg, #ff9bbd, #ff7a9e);
+    transform: scale(1.02);
+}
+
+.personalization {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 350px;
+    margin-top: 5px;
+}
+
+#nameInput {
+    flex: 2;
+    padding: 10px 15px;
+    border: 2px solid #ffb6c1;
+    border-radius: 30px;
+    font-size: 1rem;
+    outline: none;
+    font-family: 'Montserrat', sans-serif;
+    background: rgba(255, 255, 255, 0.8);
+    transition: 0.3s;
+}
+
+#nameInput:focus {
+    border-color: #ff6b8b;
+    box-shadow: 0 0 0 3px rgba(255, 107, 139, 0.2);
+}
+
+.apply-btn {
+    flex: 1;
+    padding: 10px 12px;
+    background: #ffe4ed;
+    border: 2px solid #ff99bb;
+    color: #b3446c;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+.apply-btn:hover {
+    background: #ffd4e4;
+    border-color: #ff6b8b;
+    color: #8f3b55;
+}
+
+/* Тюльпаны (CSS-анимация) */
+.tulips {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.7;
+}
+
+.tulip {
+    width: 30px;
+    height: 60px;
+    background: #7cb342;
+    border-radius: 50% 50% 0 0;
+    position: relative;
+    transform-origin: bottom center;
+    animation: sway 3s ease-in-out infinite alternate;
+}
+
+.tulip::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 30px;
+    background: #e6718b;
+    border-radius: 60% 40% 50% 50%;
+    top: -20px;
+    left: 5px;
+    transform: rotate(-5deg);
+    box-shadow: -3px -5px 0 #ce5f7a;
+}
+
+.tulip:nth-child(2) {
+    height: 70px;
+    animation-delay: 0.5s;
+}
+
+.tulip:nth-child(3) {
+    height: 50px;
+    animation-delay: 1s;
+}
+
+@keyframes sway {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(5deg); }
+}
+
+/* Конфетти (будет добавляться JS) */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: #f0f;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall 3s linear forwards;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Адаптация под мобильные */
+@media (max-width: 480px) {
+    .card {
+        padding: 20px 15px 30px;
+    }
+    
+    .personalization {
+        flex-direction: column;
+    }
+    
+    #nameInput, .apply-btn {
+        width: 100%;
+    }
+    
+    .message {
+        padding: 15px;
+    }
+    
+    .title {
+        font-size: 2.8rem;
+    }
+}
